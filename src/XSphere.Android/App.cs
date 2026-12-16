@@ -1,9 +1,8 @@
+using XSphere.Android.Services;
+using XSphere.Android.Views;
 using XSphere.Services;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Themes.Fluent;
 
 namespace XSphere.Android;
@@ -28,53 +27,32 @@ public class App : Avalonia.Application
     {
         if (ApplicationLifetime is IActivityApplicationLifetime lifetime)
         {
-            lifetime.MainViewFactory = () => new ScrollViewer
+            lifetime.MainViewFactory = () =>
             {
-                Content = new StackPanel
+                var navigation = new NavigationService();
+
+                var home = new HomeView(page =>
                 {
-                    Margin = new Thickness(24),
-                    Spacing = 16,
-                    Children =
+                    switch (page)
                     {
-                        new TextBlock
-                        {
-                            Text = "XSphere",
-                            FontSize = 32,
-                            FontWeight = FontWeight.Bold,
-                            HorizontalAlignment = HorizontalAlignment.Center
-                        },
-                        new TextBlock
-                        {
-                            Text = "Android Edition v0.1.0",
-                            TextWrapping = TextWrapping.Wrap,
-                            HorizontalAlignment = HorizontalAlignment.Center
-                        },
-                        new Avalonia.Controls.Button
-                        {
-                            Content = "Game Library",
-                            HorizontalAlignment = HorizontalAlignment.Stretch,
-                            MinHeight = 56
-                        },
-                        new Avalonia.Controls.Button
-                        {
-                            Content = "Emulators",
-                            HorizontalAlignment = HorizontalAlignment.Stretch,
-                            MinHeight = 56
-                        },
-                        new Avalonia.Controls.Button
-                        {
-                            Content = "ROM Folders",
-                            HorizontalAlignment = HorizontalAlignment.Stretch,
-                            MinHeight = 56
-                        },
-                        new Avalonia.Controls.Button
-                        {
-                            Content = "Settings",
-                            HorizontalAlignment = HorizontalAlignment.Stretch,
-                            MinHeight = 56
-                        }
+                        case "Game Library":
+                            navigation.Navigate(new GameLibraryView(Database));
+                            break;
+                        case "Emulators":
+                            navigation.Navigate(new EmulatorManagerView(Database));
+                            break;
+                        case "ROM Folders":
+                            navigation.Navigate(new RomFoldersView(Database));
+                            break;
+                        case "Settings":
+                            navigation.Navigate(new SettingsView(Database));
+                            break;
                     }
-                }
+                });
+
+                navigation.NavigateHome(home);
+
+                return new MainView(navigation);
             };
         }
 

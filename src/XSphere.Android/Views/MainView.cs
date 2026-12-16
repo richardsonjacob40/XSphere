@@ -17,15 +17,14 @@ public sealed class MainView : UserControl
     {
         _navigation = navigation;
 
-        _backButton = new Button
-        {
-            Content = "← Back",
-            MinHeight = 48,
-            MinWidth = 88,
-            IsVisible = false
-        };
+        _backButton = MobileControls.CreateButton(
+            "← Back",
+            () => _navigation.GoBack(),
+            MobileUi.MinimumTouchTarget);
 
-        _backButton.Click += (_, _) => _navigation.GoBack();
+        _backButton.MinWidth = 88;
+        _backButton.HorizontalAlignment = HorizontalAlignment.Left;
+        _backButton.IsVisible = false;
 
         _pageContent = new ContentControl
         {
@@ -36,8 +35,8 @@ public sealed class MainView : UserControl
         var layout = new Grid
         {
             RowDefinitions = new RowDefinitions("Auto,*"),
-            Margin = new Thickness(12),
-            RowSpacing = 8
+            Margin = MobileUi.PageMargin,
+            RowSpacing = MobileUi.CardSpacing
         };
 
         Grid.SetRow(_backButton, 0);

@@ -11,6 +11,8 @@ namespace XSphere.Android;
     Theme = "@style/Theme.AppCompat.NoActionBar",
     MainLauncher = true,
     Exported = true,
+    WindowSoftInputMode = global::Android.Views.SoftInput.AdjustResize |
+                          global::Android.Views.SoftInput.StateAlwaysHidden,
     ConfigurationChanges = ConfigChanges.Orientation |
                            ConfigChanges.ScreenSize |
                            ConfigChanges.KeyboardHidden |

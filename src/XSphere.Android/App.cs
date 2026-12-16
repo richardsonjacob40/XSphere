@@ -36,7 +36,10 @@ public class App : Avalonia.Application
                     switch (page)
                     {
                         case "Game Library":
-                            navigation.Navigate(new GameLibraryView(Database));
+                            navigation.Navigate(new GameLibraryView(
+                                Database,
+                                game => navigation.Navigate(
+                                    new GameDetailsView(game, Database))));
                             break;
                         case "Emulators":
                             navigation.Navigate(new EmulatorManagerView(Database));

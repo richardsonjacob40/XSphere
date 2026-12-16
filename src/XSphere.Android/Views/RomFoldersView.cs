@@ -21,7 +21,7 @@ public sealed class RomFoldersView : UserControl
 
         var folderList = new StackPanel
         {
-            Spacing = 8
+            Spacing = MobileUi.CardSpacing
         };
 
         if (folders.Count == 0)
@@ -46,8 +46,8 @@ public sealed class RomFoldersView : UserControl
         {
             folderList.Children.Add(new Border
             {
-                Padding = new Thickness(12),
-                CornerRadius = new CornerRadius(8),
+                Padding = MobileUi.CardPadding,
+                CornerRadius = MobileUi.CardCornerRadius,
                 BorderThickness = new Thickness(1),
                 BorderBrush = Brushes.Gray,
                 Child = new StackPanel
@@ -78,8 +78,8 @@ public sealed class RomFoldersView : UserControl
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = new StackPanel
             {
-                Margin = new Thickness(12),
-                Spacing = 16,
+                Margin = MobileUi.PageMargin,
+                Spacing = MobileUi.PageSpacing,
                 Children =
                 {
                     new TextBlock
@@ -88,20 +88,8 @@ public sealed class RomFoldersView : UserControl
                         FontSize = 28,
                         FontWeight = FontWeight.Bold
                     },
-                    new Button
-                    {
-                        Content = "Add ROM Folder",
-                        MinHeight = 56,
-                        HorizontalAlignment = HorizontalAlignment.Stretch,
-                        IsEnabled = false
-                    },
-                    new Button
-                    {
-                        Content = "Scan All Folders",
-                        MinHeight = 56,
-                        HorizontalAlignment = HorizontalAlignment.Stretch,
-                        IsEnabled = false
-                    },
+                    MobileControls.CreateButton("Add ROM Folder", enabled: false),
+                    MobileControls.CreateButton("Scan All Folders", enabled: false),
                     new TextBlock
                     {
                         Text = $"{folders.Count} ROM folders configured",

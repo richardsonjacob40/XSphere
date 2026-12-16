@@ -22,7 +22,7 @@ public sealed class EmulatorManagerView : UserControl
 
         var emulatorList = new StackPanel
         {
-            Spacing = 8
+            Spacing = MobileUi.CardSpacing
         };
 
         if (emulators.Count == 0)
@@ -40,8 +40,8 @@ public sealed class EmulatorManagerView : UserControl
         {
             emulatorList.Children.Add(new Border
             {
-                Padding = new Thickness(12),
-                CornerRadius = new CornerRadius(8),
+                Padding = MobileUi.CardPadding,
+                CornerRadius = MobileUi.CardCornerRadius,
                 BorderThickness = new Thickness(1),
                 BorderBrush = Brushes.Gray,
                 Child = new StackPanel
@@ -79,8 +79,8 @@ public sealed class EmulatorManagerView : UserControl
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = new StackPanel
             {
-                Margin = new Thickness(12),
-                Spacing = 16,
+                Margin = MobileUi.PageMargin,
+                Spacing = MobileUi.PageSpacing,
                 Children =
                 {
                     new TextBlock
@@ -90,20 +90,8 @@ public sealed class EmulatorManagerView : UserControl
                         FontWeight = FontWeight.Bold,
                         TextWrapping = TextWrapping.Wrap
                     },
-                    new Button
-                    {
-                        Content = "Add Emulator Profile",
-                        MinHeight = 56,
-                        HorizontalAlignment = HorizontalAlignment.Stretch,
-                        IsEnabled = false
-                    },
-                    new Button
-                    {
-                        Content = "Detect Installed Emulators",
-                        MinHeight = 56,
-                        HorizontalAlignment = HorizontalAlignment.Stretch,
-                        IsEnabled = false
-                    },
+                    MobileControls.CreateButton("Add Emulator Profile", enabled: false),
+                    MobileControls.CreateButton("Detect Installed Emulators", enabled: false),
                     new TextBlock
                     {
                         Text = $"{emulators.Count} emulator profiles",

@@ -18,8 +18,8 @@ public sealed class SettingsView : UserControl
 
         var panel = new StackPanel
         {
-            Margin = new Thickness(12),
-            Spacing = 16
+            Margin = MobileUi.PageMargin,
+            Spacing = MobileUi.PageSpacing
         };
 
         panel.Children.Add(new TextBlock
@@ -38,13 +38,7 @@ public sealed class SettingsView : UserControl
             "Application Information"
         })
         {
-            panel.Children.Add(new Button
-            {
-                Content = setting,
-                MinHeight = 56,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                IsEnabled = false
-            });
+            panel.Children.Add(MobileControls.CreateButton(setting, enabled: false));
         }
 
         panel.Children.Add(new TextBlock

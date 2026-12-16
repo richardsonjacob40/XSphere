@@ -27,22 +27,19 @@ public sealed class HomeView : UserControl
             "Settings"
         })
         {
-            var button = new Button
-            {
-                Content = page,
-                MinHeight = 64,
-                Margin = new Thickness(6),
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Center
-            };
+            var button = MobileControls.CreateButton(
+                page,
+                () => navigate(page),
+                MobileUi.MenuButtonHeight);
 
-            button.Click += (_, _) => navigate(page);
+            button.Margin = MobileUi.MenuButtonMargin;
+
             menu.Children.Add(button);
         }
 
         SizeChanged += (_, e) =>
         {
-            menu.Columns = e.NewSize.Width >= 600 ? 2 : 1;
+            menu.Columns = e.NewSize.Width >= MobileUi.WideLayoutThreshold ? 2 : 1;
         };
 
         Content = new ScrollViewer
@@ -51,8 +48,8 @@ public sealed class HomeView : UserControl
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = new StackPanel
             {
-                Margin = new Thickness(12),
-                Spacing = 16,
+                Margin = MobileUi.PageMargin,
+                Spacing = MobileUi.PageSpacing,
                 Children =
                 {
                     new TextBlock

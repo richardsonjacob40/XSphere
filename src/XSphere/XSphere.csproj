@@ -19,4 +19,7 @@
     <Content Include="Assets/Avatars/*.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/Startup/*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\XSphere.Core\XSphere.Core.csproj" />
+  </ItemGroup>
 </Project>

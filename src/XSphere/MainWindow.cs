@@ -145,7 +145,7 @@ public sealed class MainWindow : Window
         Brush(ThemeColor("#F1F7F3", "#F1F7FF", "#FFF1F3", "#F7F1FF"));
 
 
-    private readonly ArcadeDatabase _database = new();
+    private readonly ArcadeDatabase _database = new(System.IO.Path.Combine(XSphereDataMigration.XSphereDirectory, "xsphere.db"));
     private readonly RomScanner _scanner = new();
     private readonly CoverArtService _coverArt = new();
     private readonly HashSet<string> _coverRequests = new();

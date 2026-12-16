@@ -632,6 +632,109 @@ try
     Check("Missing RetroArch executable is rejected",
         missingExecutableRejected);
 
+
+    // Shared ROM identification and grouping tests.
+    Console.WriteLine("\nShared ROM functionality tests:");
+
+    Check("GBA ROM extension supported",
+        RomFileHelper.IsSupported("Pokemon.gba"));
+
+    Check("ROM extensions ignore case",
+        RomFileHelper.IsSupported("Pokemon.GBA"));
+
+    Check("GameCube RVZ extension supported",
+        RomFileHelper.IsSupported("Zelda.rvz"));
+
+    Check("Save files excluded",
+        !RomFileHelper.IsSupported("Pokemon.sav"));
+
+    Check("Unsupported extensions rejected",
+        !RomFileHelper.IsSupported("Readme.txt"));
+
+    Check("ROM title metadata removed",
+        RomFileHelper.CleanGameTitle("Pokemon (USA).gba") == "Pokemon");
+
+    Check("ROM title separators cleaned",
+        RomFileHelper.CleanGameTitle("Super_Mario.gba") == "Super Mario");
+
+    Check("Desktop folder-based console detection",
+        ConsoleDetector.Detect(
+            Path.Combine(testFolder, "GBA Games", "Pokemon.gba"))
+            == "Game Boy Advance");
+
+    Check("Android folder-based console detection",
+        ConsoleDetector.DetectFromFolderNames(
+            new[] { "GBA Games", "ROM Games" })
+            == "Game Boy Advance");
+
+    Check("Nested folder console detection",
+        ConsoleDetector.DetectFromFolderNames(
+            new[] { "Pokemon", "GBA Games", "ROM Games" })
+            == "Game Boy Advance");
+
+    Check("Console folder detection ignores case",
+        ConsoleDetector.DetectFromFolderNames(
+            new[] { "gamecube games" }) == "GameCube");
+
+    Check("Unrecognized console folder returns Unknown",
+        ConsoleDetector.DetectFromFolderNames(
+            new[] { "Other Games" }) == "Unknown");
+
+    var sharedRomGames = new[]
+    {
+        new Game
+        {
+            Title = "Test Game",
+            System = "GameCube",
+            FilePath = "content://test/archive"
+        },
+        new Game
+        {
+            Title = "Test Game",
+            System = "GameCube",
+            FilePath = "content://test/disc"
+        },
+        new Game
+        {
+            Title = "Test Game",
+            System = "Xbox",
+            FilePath = "content://test/xbox"
+        },
+        new Game
+        {
+            Title = "Missing Game",
+            System = "GameCube",
+            FilePath = "content://test/missing"
+        }
+    };
+
+    var sharedPreferredGames = GameGrouping.SelectPreferredGames(
+        sharedRomGames,
+        g => !g.FilePath.EndsWith("/missing"),
+        g => g.System,
+        g => g.FilePath.EndsWith("/archive")
+            ? "Test Game.zip"
+            : "Test Game.iso",
+        g => 1);
+
+    Check("Android URI duplicate grouping works",
+        sharedPreferredGames.Count == 2);
+
+    Check("Preferred ROM selected automatically",
+        sharedPreferredGames.Any(
+            g => g.FilePath == "content://test/disc"));
+
+    Check("Lower-priority duplicate excluded",
+        !sharedPreferredGames.Any(
+            g => g.FilePath == "content://test/archive"));
+
+    Check("Same title on different consoles preserved",
+        sharedPreferredGames.Any(g => g.System == "Xbox"));
+
+    Check("Inaccessible ROM excluded",
+        !sharedPreferredGames.Any(
+            g => g.FilePath == "content://test/missing"));
+
 }
 finally
 {

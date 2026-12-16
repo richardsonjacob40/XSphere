@@ -8,20 +8,13 @@ public sealed class ArcadeDatabase
 {
     private readonly string _connectionString;
 
-    public ArcadeDatabase(string? databasePath = null)
+    public ArcadeDatabase(string databasePath)
     {
-        if (databasePath is null)
-        {
-            var folder = XSphereDataMigration.XSphereDirectory;
-            Directory.CreateDirectory(folder);
-            databasePath = Path.Combine(folder, "xsphere.db");
-        }
-        else
-        {
-            databasePath = Path.GetFullPath(databasePath);
-            Directory.CreateDirectory(
-                Path.GetDirectoryName(databasePath)!);
-        }
+        ArgumentException.ThrowIfNullOrWhiteSpace(databasePath);
+
+        databasePath = Path.GetFullPath(databasePath);
+        Directory.CreateDirectory(
+            Path.GetDirectoryName(databasePath)!);
 
         _connectionString = new SqliteConnectionStringBuilder
         {

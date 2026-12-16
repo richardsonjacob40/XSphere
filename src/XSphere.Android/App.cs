@@ -1,3 +1,4 @@
+using XSphere.Services;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -9,8 +10,16 @@ namespace XSphere.Android;
 
 public class App : Avalonia.Application
 {
+    public ArcadeDatabase Database { get; private set; } = null!;
+
     public override void Initialize()
     {
+        var databasePath = System.IO.Path.Combine(
+            global::Android.App.Application.Context.FilesDir!.AbsolutePath,
+            "xsphere.db");
+
+        Database = new ArcadeDatabase(databasePath);
+
         Styles.Add(new FluentTheme());
         RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
     }

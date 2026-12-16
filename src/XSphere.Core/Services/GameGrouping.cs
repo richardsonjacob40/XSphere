@@ -12,17 +12,32 @@ public static class GameGrouping
 {
     public static List<Game> SelectPreferredGames(IEnumerable<Game> games)
     {
+        return SelectPreferredGames(
+            games,
+            g => File.Exists(g.FilePath),
+            g => ConsoleDetector.Detect(g.FilePath),
+            g => g.FilePath,
+            g => PathDepth(g.FilePath));
+    }
+
+    public static List<Game> SelectPreferredGames(
+        IEnumerable<Game> games,
+        Func<Game, bool> fileExists,
+        Func<Game, string> detectSystem,
+        Func<Game, string> fileName,
+        Func<Game, int> folderDepth)
+    {
         return games
-           .Where(g => File.Exists(g.FilePath))
+           .Where(fileExists)
            .GroupBy(g => (
-                System: ConsoleDetector.Detect(g.FilePath),
+                System: detectSystem(g),
                 Title: NormalizeTitle(g.Title)
             ))
             .Select(group =>
             {
                 var preferred = group
-                    .OrderBy(g => FilePriority(g.FilePath))
-                    .ThenBy(g => PathDepth(g.FilePath))
+                    .OrderBy(g => FilePriority(fileName(g)))
+                    .ThenBy(folderDepth)
                     .ThenBy(g => g.FilePath,
                         StringComparer.OrdinalIgnoreCase)
                     .First();

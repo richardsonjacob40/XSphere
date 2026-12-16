@@ -41,6 +41,18 @@ public static class ConsoleDetector
             ["Game Gear Games"] = "Game Gear"
         };
 
+    public static string DetectFromFolderNames(
+        IEnumerable<string> folderNames)
+    {
+        foreach (var folderName in folderNames)
+        {
+            if (FolderSystems.TryGetValue(folderName, out var system))
+                return system;
+        }
+
+        return "Unknown";
+    }
+
     public static string Detect(string romPath)
     {
         var directory = Path.GetDirectoryName(
